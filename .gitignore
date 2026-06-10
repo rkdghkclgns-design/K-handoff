@@ -1,0 +1,10 @@
+# bkit runtime state
+.bkit/
+
+# editor / preview local config
+.claude/
+
+# OS / misc
+Thumbs.db
+.DS_Store
+*.log

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>메이플스토리월드 프로젝트 평가표 · 멘토링 기록지</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maple:#F5821F;
+  --maple-deep:#E26F12;
+  --maple-tint:#FFF2E4;
+  --maple-tint2:#FFE2C4;
+  --leaf:#34A35A;
+  --leaf-tint:#E8F6ED;
+  --sky:#2E83D6;
+  --sky-tint:#E7F1FB;
+  --ink:#2B2A28;
+  --ink-soft:#736C62;
+  --ink-faint:#A89F92;
+  --line:#E9E1D5;
+  --line-strong:#D7CDBC;
+  --paper:#ffffff;
+  --bg:#F6EEE2;
+  --sel:#FFF0DD;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:"Pretendard",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.45;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+/* ---------- toolbar ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:11px 18px;
+  background:rgba(43,42,40,.92);
+  backdrop-filter:blur(8px);
+  color:#fff;
+}
+.toolbar .brandmark{
+  display:flex;align-items:center;gap:9px;font-family:"Jua",sans-serif;
+  font-size:16px;letter-spacing:.2px;margin-right:6px;
+}
+.toolbar .pixie{display:flex;gap:2px;}
+.toolbar .pixie i{width:6px;height:6px;border-radius:1px;display:block;}
+.toolbar .pixie i:nth-child(1){background:var(--maple);}
+.toolbar .pixie i:nth-child(2){background:#FFC24B;}
+.toolbar .pixie i:nth-child(3){background:var(--leaf);}
+.toolbar .spacer{flex:1;}
+.tbtn{
+  font-family:inherit;font-size:13px;font-weight:600;
+  color:#fff;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.18);
+  padding:8px 13px;border-radius:9px;cursor:pointer;
+  transition:.15s;display:inline-flex;align-items:center;gap:6px;
+}
+.tbtn:hover{background:rgba(255,255,255,.22);}
+.tbtn.primary{background:var(--maple);border-color:var(--maple);}
+.tbtn.primary:hover{background:var(--maple-deep);}
+.tbtn.ghost{background:transparent;}
+.tbtn.ghost:hover{background:rgba(255,255,255,.12);}
+
+/* ---------- page ---------- */
+.stage{padding:26px 16px 60px;}
+.page{
+  width:210mm;min-height:297mm;
+  background:var(--paper);
+  margin:0 auto 26px;
+  padding:14mm 15mm 13mm;
+  box-shadow:0 8px 34px rgba(80,55,20,.16);
+  position:relative;
+  border-radius:3px;
+}
+.page::after{
+  content:attr(data-foot);
+  position:absolute;left:0;right:0;bottom:6mm;
+  text-align:center;font-size:9px;color:var(--ink-faint);letter-spacing:.3px;
+}
+
+/* ---------- masthead ---------- */
+.mast{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:14px;border-bottom:3px solid var(--maple);padding-bottom:11px;margin-bottom:14px;
+}
+.mast .titlewrap{display:flex;align-items:center;gap:13px;flex:1 1 auto;min-width:0;}
+.mast .org{flex:none;}
+.mast .emblem{
+  width:46px;height:46px;border-radius:13px;flex:none;
+  background:linear-gradient(150deg,var(--maple),#FFB04B);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 10px rgba(245,130,31,.32);position:relative;
+}
+.mast .emblem .blocks{display:grid;grid-template-columns:repeat(3,5px);gap:2px;}
+.mast .emblem .blocks i{width:5px;height:5px;background:#fff;border-radius:1px;opacity:.92;display:block;}
+.mast .emblem .blocks i.dim{opacity:.4;}
+.mast h1{
+  font-family:"Jua",sans-serif;font-weight:400;
+  font-size:23px;margin:0;color:var(--ink);letter-spacing:.2px;line-height:1.1;white-space:nowrap;
+}
+.mast h1 small{display:block;font-family:"Pretendard";font-weight:600;font-size:11.5px;color:var(--maple);letter-spacing:.6px;margin-bottom:3px;}
+.mast .org{
+  text-align:right;font-size:11px;color:var(--ink-soft);line-height:1.5;
+}
+.mast .org .lbl{color:var(--ink-faint);font-size:9.5px;letter-spacing:.4px;}
+.mast .org .ed{min-width:120px;display:inline-block;}
+
+/* editable */
+[contenteditable]{outline:none;}
+[contenteditable]:focus{background:var(--sel);border-radius:3px;}
+[data-ph]:empty::before{content:attr(data-ph);color:var(--ink-faint);font-weight:400;}
+
+/* ---------- meta grid ---------- */
+.meta{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;margin-bottom:13px;
+}
+.meta .cell{padding:8px 11px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+.meta .cell:nth-child(4n){border-right:none;}
+.meta .cell.wide{grid-column:span 2;}
+.meta .cell.full{grid-column:span 4;border-right:none;}
+.meta .k{font-size:9.5px;font-weight:700;color:var(--maple-deep);letter-spacing:.4px;margin-bottom:3px;}
+.meta .v{font-size:13px;color:var(--ink);min-height:18px;}
+
+/* section heading */
+.shead{
+  display:flex;align-items:center;gap:8px;margin:0 0 8px;
+}
+.shead .tag{
+  font-family:"Jua",sans-serif;font-size:12px;color:#fff;background:var(--maple);
+  width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:none;
+}
+.shead h2{font-size:14px;margin:0;font-weight:800;letter-spacing:.2px;}
+.shead .hint{font-size:10px;color:var(--ink-faint);margin-left:auto;font-weight:500;}
+
+/* ---------- rubric table ---------- */
+table.rubric{width:100%;border-collapse:collapse;table-layout:fixed;}
+table.rubric th,table.rubric td{border:1px solid var(--line-strong);vertical-align:top;}
+table.rubric thead th{
+  background:var(--maple-tint);color:var(--maple-deep);
+  font-size:10.5px;font-weight:800;letter-spacing:.3px;padding:7px 4px;text-align:center;
+}
+.col-item{width:23%;}
+.col-lvl{width:21.5%;}
+.col-score{width:12.5%;}
+td.item{padding:9px 10px;}
+td.item .nm{font-size:12.5px;font-weight:800;line-height:1.3;}
+td.item .pt{display:inline-block;margin-top:5px;font-size:10px;font-weight:700;color:#fff;background:var(--leaf);padding:2px 8px;border-radius:20px;}
+td.item .desc{font-size:9.5px;color:var(--ink-soft);margin-top:6px;line-height:1.4;}
+td.lvl{padding:0;cursor:pointer;transition:background .12s;position:relative;}
+td.lvl .band{
+  text-align:center;font-size:9px;font-weight:800;letter-spacing:.3px;
+  padding:3px;border-bottom:1px dashed var(--line);
+}
+td.lvl .txt{padding:7px 8px 8px;font-size:9.7px;color:var(--ink-soft);line-height:1.42;}
+td.lvl.l-best .band{color:var(--leaf);}
+td.lvl.l-mid .band{color:var(--sky);}
+td.lvl.l-low .band{color:#C9622B;}
+td.lvl:hover{background:#FFF8EE;}
+td.lvl.sel{background:var(--sel);box-shadow:inset 0 0 0 2px var(--maple);}
+td.lvl.sel .txt{color:var(--ink);font-weight:500;}
+td.lvl .check{
+  position:absolute;top:5px;right:6px;width:15px;height:15px;border-radius:50%;
+  background:var(--maple);color:#fff;font-size:10px;display:none;align-items:center;justify-content:center;font-weight:800;
+}
+td.lvl.sel .check{display:flex;}
+td.score{padding:6px;text-align:center;background:#FCFAF6;}
+td.score input{
+  width:46px;height:34px;border:1.5px solid var(--line-strong);border-radius:8px;
+  text-align:center;font-family:inherit;font-size:16px;font-weight:800;color:var(--maple-deep);
+  background:#fff;
+}
+td.score input:focus{outline:none;border-color:var(--maple);}
+td.score .max{display:block;font-size:9px;color:var(--ink-faint);margin-top:3px;}
+
+/* total bar */
+.totalbar{
+  display:flex;align-items:stretch;gap:10px;margin-top:12px;
+}
+.totalbar .box{
+  border:1px solid var(--line-strong);border-radius:10px;padding:9px 14px;display:flex;flex-direction:column;justify-content:center;
+}
+.totalbar .total{flex:none;background:var(--maple-tint);border-color:var(--maple-tint2);min-width:150px;}
+.totalbar .total .k{font-size:10px;font-weight:700;color:var(--maple-deep);letter-spacing:.3px;}
+.totalbar .total .n{font-family:"Jua",sans-serif;font-size:28px;color:var(--maple-deep);line-height:1;margin-top:2px;}
+.totalbar .total .n small{font-size:14px;color:var(--ink-faint);}
+.totalbar .grade{flex:none;min-width:120px;align-items:center;text-align:center;}
+.totalbar .grade .k{font-size:10px;font-weight:700;color:var(--ink-soft);}
+.totalbar .grade .g{font-family:"Jua",sans-serif;font-size:30px;line-height:1;margin-top:2px;color:var(--leaf);}
+.totalbar .scaleinfo{flex:1;justify-content:center;}
+.totalbar .scaleinfo .row{display:flex;gap:7px;flex-wrap:wrap;font-size:9.5px;color:var(--ink-soft);}
+.totalbar .scaleinfo .row b{color:var(--ink);}
+.totalbar .scaleinfo .gnote{font-size:9px;color:var(--ink-faint);margin-top:4px;}
+
+/* comment box */
+.commentwrap{margin-top:13px;}
+.write{
+  border:1px solid var(--line-strong);border-radius:10px;padding:10px 12px;
+  background:linear-gradient(transparent 30px, var(--line) 30px, var(--line) 31px, transparent 31px);
+  background-size:100% 31px;background-position:0 9px;
+  line-height:31px;font-size:12.5px;height:62px;overflow:hidden;
+}
+.write.tall{height:124px;}
+.write.xtall{height:175px;}
+
+/* signature */
+.signrow{display:flex;justify-content:flex-end;gap:30px;margin-top:14px;align-items:center;font-size:11.5px;color:var(--ink-soft);}
+.signrow .sg{display:flex;align-items:center;gap:8px;}
+.signrow .sg .ln{display:inline-block;min-width:120px;border-bottom:1px solid var(--line-strong);padding:0 6px 2px;color:var(--ink);}
+.signrow .seal{width:42px;height:42px;border:1px dashed var(--line-strong);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--ink-faint);}
+/* brand logo + stamp upload */
+.brandlogo{flex:none;display:flex;align-items:center;justify-content:flex-end;}
+.brandlogo img{height:50px;width:auto;display:block;}
+.stamp{
+  position:relative;width:48px;height:48px;border-radius:50%;flex:none;
+  border:1px dashed var(--line-strong);background:#fff;cursor:pointer;overflow:visible;
+  display:flex;align-items:center;justify-content:center;
+  font-size:8.5px;line-height:1.25;text-align:center;color:var(--ink-faint);transition:.12s;
+}
+.stamp:hover{border-color:var(--maple);color:var(--maple);}
+.stamp.has{border-color:transparent;border-style:solid;}
+.stamp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:50%;}
+.stamp .rm{
+  position:absolute;top:-5px;right:-5px;width:17px;height:17px;border-radius:50%;
+  background:#D2553A;color:#fff;font-size:10px;font-weight:700;line-height:1;
+  display:none;align-items:center;justify-content:center;border:1.5px solid #fff;z-index:3;
+}
+.stamp.has:hover .rm{display:flex;}
+
+/* ---------- mentoring ---------- */
+.mhead-band{
+  display:flex;align-items:center;gap:12px;background:var(--maple-tint);
+  border:1px solid var(--maple-tint2);border-radius:11px;padding:11px 14px;margin-bottom:13px;
+}
+.mhead-band .seq{
+  font-family:"Jua",sans-serif;background:var(--maple);color:#fff;border-radius:12px;
+  padding:7px 14px;font-size:18px;line-height:1;text-align:center;flex:none;white-space:nowrap;
+}
+.mhead-band .seq small{display:block;font-size:9px;font-family:"Pretendard";font-weight:700;letter-spacing:1px;margin-bottom:3px;opacity:.9;}
+.mhead-band .seq .num{min-width:22px;display:inline-block;padding:0 3px;border-bottom:1.5px dashed rgba(255,255,255,.65);cursor:text;}
+.mhead-band .seq .num:focus{background:rgba(255,255,255,.28);border-radius:4px;outline:none;}
+.mhead-band .mgrid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:5px 16px;}
+.mhead-band .mgrid .f{font-size:11px;display:flex;flex-direction:column;}
+.mhead-band .mgrid .f .k{font-size:9px;font-weight:700;color:var(--maple-deep);letter-spacing:.3px;}
+.mhead-band .mgrid .f .v{border-bottom:1px solid var(--maple-tint2);min-height:17px;color:var(--ink);font-size:12px;padding:1px 2px;}
+
+.block{margin-bottom:11px;}
+.progress-box{display:flex;gap:10px;align-items:stretch;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;}
+.chip{
+  font-size:11px;font-weight:700;border:1.5px solid var(--line-strong);color:var(--ink-soft);
+  background:#fff;border-radius:20px;padding:5px 12px;cursor:pointer;transition:.12s;user-select:none;
+}
+.chip:hover{border-color:var(--maple);}
+.chip.on{background:var(--maple);border-color:var(--maple);color:#fff;}
+.statebar{display:flex;gap:6px;}
+.state{
+  font-size:10.5px;font-weight:700;border:1.5px solid var(--line-strong);border-radius:8px;
+  padding:5px 11px;cursor:pointer;color:var(--ink-soft);background:#fff;transition:.12s;user-select:none;
+}
+.state.on.s-good{background:var(--leaf);border-color:var(--leaf);color:#fff;}
+.state.on.s-mid{background:var(--sky);border-color:var(--sky);color:#fff;}
+.state.on.s-low{background:#E08A2B;border-color:#E08A2B;color:#fff;}
+.progmeter{flex:1;display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:#FCFAF6;}
+.progmeter .k{font-size:10px;font-weight:700;color:var(--ink-soft);white-space:nowrap;}
+.track{flex:1;height:9px;border-radius:6px;background:var(--maple-tint2);overflow:hidden;}
+.track .fill{height:100%;background:linear-gradient(90deg,var(--maple),#FFB04B);width:0%;transition:width .2s;}
+.progmeter input{width:48px;text-align:right;border:none;background:transparent;font-family:inherit;font-size:14px;font-weight:800;color:var(--maple-deep);}
+.progmeter input:focus{outline:none;}
+
+.feedback-note{
+  display:flex;gap:9px;align-items:center;background:var(--leaf-tint);border:1px solid #CDE9D6;
+  border-radius:9px;padding:7px 11px;font-size:10px;color:#2C7A45;margin-bottom:7px;
+}
+.feedback-note .d{width:7px;height:7px;border-radius:50%;background:var(--leaf);flex:none;}
+
+/* rubric: fit exactly one A4 page */
+.rubric-page{display:flex;flex-direction:column;height:297mm;}
+.rubric-page .mast{margin-bottom:10px;padding-bottom:9px;}
+.rubric-page .meta{margin-bottom:9px;}
+.rubric-page .meta .cell{padding:5px 11px;}
+.rubric-page .shead{margin-bottom:6px;}
+.rubric-page td.item{padding:7px 10px;}
+.rubric-page td.lvl .txt{padding:5px 8px;line-height:1.34;}
+.rubric-page td.lvl .band{padding:2px;}
+.rubric-page .totalbar{margin-top:9px;}
+.rubric-page .totalbar .box{padding:6px 14px;}
+.rubric-page .totalbar .total .n{font-size:25px;}
+.rubric-page .totalbar .grade .g{font-size:26px;}
+.rubric-page .commentwrap{margin-top:8px;flex:1 1 auto;display:flex;flex-direction:column;min-height:0;}
+.rubric-page .rb-comment{flex:1 1 0;min-height:0;height:auto;}
+.rubric-page .signrow{margin-top:10px;}
+.addbtn{border-radius:11px;}
+
+@media print{
+  @page{size:A4;margin:0;}
+  *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  body{background:#fff;}
+  .toolbar{display:none;}
+  .stage{padding:0;}
+  .page{box-shadow:none;margin:0;border-radius:0;page-break-after:always;width:210mm;min-height:297mm;}
+  .page:last-child{page-break-after:auto;}
+  .add-hint{display:none;}
+  .write{overflow:hidden !important;}
+  .meta .v{max-height:40px;overflow:hidden;}
+  .mhead-band .mgrid .f .v, .signrow .ln{max-height:34px;overflow:hidden;}
+}
+.add-hint{
+  width:210mm;margin:0 auto 26px;text-align:center;color:var(--ink-soft);font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span class="brandmark"><span class="pixie"><i></i><i></i><i></i></span>프로젝트 평가 패키지</span>
+  <span class="spacer" style="flex:1"></span>
+  <button class="tbtn addbtn" onclick="addRubric()">＋ 평가 루브릭 추가</button>
+  <button class="tbtn addbtn" onclick="addSession()">＋ 멘토링 기록지 추가</button>
+  <button class="tbtn ghost" onclick="clearAll()">초기화</button>
+  <button class="tbtn primary" onclick="window.print()">🖨 인쇄 · PDF 저장</button>
+</div>
+
+<div class="stage" id="stage">
+
+  <!-- ================= PAGES (generated, appended at bottom) ================= -->
+  <div id="pageMount"></div>
+
+  <div class="add-hint">＋ 상단의 <b>평가 루브릭 추가</b> · <b>멘토링 기록지 추가</b> 버튼으로 양식을 더 만들 수 있어요</div>
+
+</div>
+
+<script>
+/* ---------------- data ---------------- */
+const CRITERIA = [
+  { nm:"기획력 · 창의성", pt:20, desc:"게임 콘셉트와 세계관, 핵심 재미 요소의 독창성과 기획 완성도",
+    best:"독창적인 콘셉트와 명확한 핵심 재미가 있고, 기획 의도가 게임 전반에 일관되게 구현됨",
+    mid:"콘셉트와 재미 요소는 있으나 독창성 또는 구현의 일관성이 다소 부족함",
+    low:"콘셉트가 모호하거나 기존 게임 모방에 그쳐 기획 의도가 드러나지 않음" },
+  { nm:"게임 메커니즘 · 완성도", pt:20, desc:"핵심 플레이 규칙의 작동, 버그 여부, 플레이 가능한 완결성",
+    best:"핵심 메커니즘이 안정적으로 작동하고 처음부터 끝까지 플레이가 가능하며 치명적 버그가 없음",
+    mid:"주요 기능은 작동하나 일부 버그·미완성 구간이 있어 플레이 흐름이 끊김",
+    low:"핵심 기능이 작동하지 않거나 정상적인 플레이가 어려움" },
+  { nm:"맵 · 오브젝트 디자인", pt:15, desc:"맵 구성과 오브젝트 배치, 시각적 완성도와 플레이 동선",
+    best:"맵과 오브젝트가 목적에 맞게 짜임새 있게 배치되고 시각적 완성도와 동선이 우수함",
+    mid:"기본적인 맵·오브젝트 구성은 갖췄으나 배치나 동선에 어색함이 있음",
+    low:"맵 구성이 빈약하거나 오브젝트 배치가 플레이를 방해함" },
+  { nm:"문제해결 과정", pt:15, desc:"개발 중 발생한 문제를 분석하고 해결한 과정과 시도",
+    best:"문제를 스스로 정의하고 다양한 시도를 통해 논리적으로 해결한 과정이 잘 드러남",
+    mid:"문제 해결을 시도했으나 과정 기록이나 논리적 근거가 부분적임",
+    low:"문제 인식이나 해결 시도가 거의 드러나지 않음" },
+  { nm:"발표 · 전달력", pt:15, desc:"프로젝트 의도와 결과를 전달하는 발표의 명료성과 설득력",
+    best:"핵심 의도와 결과를 논리적·시각적으로 명확하게 전달하고 질의에 충실히 답함",
+    mid:"전달은 되나 구성이나 시간 배분, 설득력이 다소 부족함",
+    low:"발표 준비가 미흡하여 내용 전달이 잘 되지 않음" },
+  { nm:"협업 · 참여도", pt:15, desc:"팀 내 역할 수행과 기여도, 소통과 책임감",
+    best:"맡은 역할을 책임감 있게 수행하고 팀 소통과 기여에 적극적으로 참여함",
+    mid:"기본 역할은 수행하나 기여도나 소통 참여가 평이함",
+    low:"역할 수행이나 팀 참여가 소극적이거나 미흡함" },
+];
+function bands(pt){
+  const b=Math.round(pt*0.8), m=Math.round(pt*0.5);
+  return { best:`${b}~${pt}점`, mid:`${m}~${b-1}점`, low:`0~${m-1}점` };
+}
+
+const STORE = "msw_eval_v1";
+let saved = {};
+try{ saved = JSON.parse(localStorage.getItem(STORE)||"{}"); }catch(e){ saved={}; }
+function persist(){ try{ localStorage.setItem(STORE, JSON.stringify(saved)); }catch(e){} }
+function setVal(k,v){ saved[k]=v; persist(); }
+
+/* ---------------- rubric build ---------------- */
+let rubricCount = saved.__rubrics || 1;
+
+function rubricHTML(n){
+  const rows = CRITERIA.map((c,i)=>{
+    const bd = bands(c.pt);
+    return `<tr>
+      <td class="item"><div class="nm">${c.nm}</div><span class="pt">${c.pt}점 만점</span><div class="desc">${c.desc}</div></td>
+      <td class="lvl l-best" data-row="${i}" data-band="best"><div class="band">우수 · ${bd.best}</div><div class="txt">${c.best}</div><div class="check">✓</div></td>
+      <td class="lvl l-mid"  data-row="${i}" data-band="mid"><div class="band">보통 · ${bd.mid}</div><div class="txt">${c.mid}</div><div class="check">✓</div></td>
+      <td class="lvl l-low"  data-row="${i}" data-band="low"><div class="band">미흡 · ${bd.low}</div><div class="txt">${c.low}</div><div class="check">✓</div></td>
+      <td class="score"><input type="number" min="0" max="${c.pt}" data-score="${i}" inputmode="numeric"><span class="max">/ ${c.pt}</span></td>
+    </tr>`;
+  }).join('');
+  return `
+  <section class="page rubric-page" data-rb="${n}" data-foot="메이플스토리월드 프로젝트 평가 루브릭  ·  멘토 / 지도교사용">
+    <div class="mast">
+      <div class="titlewrap">
+        <div class="emblem"><div class="blocks"><i></i><i></i><i class="dim"></i><i></i><i></i><i></i><i class="dim"></i><i></i><i></i></div></div>
+        <h1><small>MAPLESTORY WORLD · PROJECT RUBRIC</small>게임 제작 프로젝트 평가표</h1>
+      </div>
+      <div class="org brandlogo"><img src="assets/maplestory-logo.png" alt="메이플스토리"></div>
+    </div>
+    <div class="meta">
+      <div class="cell wide"><div class="k">프로젝트 · 게임명</div><div class="v" contenteditable data-k="rb${n}_project" data-ph="게임 제목"></div></div>
+      <div class="cell"><div class="k">팀 명</div><div class="v" contenteditable data-k="rb${n}_team" data-ph="팀명"></div></div>
+      <div class="cell"><div class="k">평가일</div><div class="v" contenteditable data-k="rb${n}_date" data-ph="2026.   .   ."></div></div>
+      <div class="cell wide"><div class="k">팀원 (학생명)</div><div class="v" contenteditable data-k="rb${n}_members" data-ph="팀원 이름을 입력하세요"></div></div>
+      <div class="cell wide"><div class="k">평가자</div><div class="v" contenteditable data-k="rb${n}_evaluator" data-ph="멘토 / 지도교사"></div></div>
+    </div>
+    <div class="shead"><span class="tag">A</span><h2>평가 영역별 채점 (총 100점)</h2><span class="hint">해당 수준 칸을 클릭하고 우측에 점수를 입력하세요</span></div>
+    <table class="rubric">
+      <thead><tr><th class="col-item">평가 항목 · 배점</th><th class="col-lvl">우수</th><th class="col-lvl">보통</th><th class="col-lvl">미흡</th><th class="col-score">점수</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="totalbar">
+      <div class="box total"><div class="k">합계 점수</div><div class="n"><span class="rb-total">0</span><small> / 100</small></div></div>
+      <div class="box grade"><div class="k">등급</div><div class="g rb-grade">–</div></div>
+      <div class="box scaleinfo"><div class="row"><b>A</b> 90~100&nbsp;&nbsp;<b>B</b> 80~89&nbsp;&nbsp;<b>C</b> 70~79&nbsp;&nbsp;<b>D</b> 60~69&nbsp;&nbsp;<b>F</b> 60 미만</div><div class="gnote">등급은 합계 점수에 따라 자동 산정됩니다.</div></div>
+    </div>
+    <div class="commentwrap">
+      <div class="shead"><span class="tag">B</span><h2>종합 의견 · 총평</h2><span class="hint">강점 / 보완점 / 성장 포인트</span></div>
+      <div class="write rb-comment" contenteditable data-k="rb${n}_comment" data-ph="프로젝트의 강점과 보완할 점, 학생(팀)의 성장 포인트를 종합적으로 기록하세요."></div>
+    </div>
+    <div class="signrow">
+      <div class="sg">평가일&nbsp; <span class="ln" contenteditable data-k="rb${n}_signdate" data-ph="2026.   .   ."></span></div>
+      <div class="sg">평가자&nbsp; <span class="ln" contenteditable data-k="rb${n}_signname" data-ph="성명"></span></div>
+      <div class="stamp" data-stamp="rb${n}_stamp" title="클릭하여 도장 이미지 업로드"><span class="ph">도장<br>첨부</span><input type="file" accept="image/*" hidden><span class="rm" title="삭제">✕</span></div>
+    </div>
+  </section>`;
+}
+
+function wireRubricPage(sec){
+  const n = sec.dataset.rb;
+  wireEditables(sec);
+  wireStamps(sec);
+  // level selection
+  sec.querySelectorAll('.lvl').forEach(cell=>{
+    const row = cell.dataset.row;
+    const k = `rb${n}_lvl_${row}`;
+    if(saved[k]===cell.dataset.band) cell.classList.add('sel');
+    cell.addEventListener('click', ()=>{
+      sec.querySelectorAll(`.lvl[data-row="${row}"]`).forEach(c=>c.classList.remove('sel'));
+      cell.classList.add('sel');
+      setVal(k, cell.dataset.band);
+    });
+  });
+  // score inputs
+  sec.querySelectorAll('input[data-score]').forEach(inp=>{
+    const k = `rb${n}_score_${inp.dataset.score}`;
+    if(saved[k]!=null) inp.value=saved[k];
+    inp.addEventListener('input', ()=>{
+      const max=Number(inp.max);
+      if(inp.value!=="" && Number(inp.value)>max) inp.value=max;
+      setVal(k, inp.value); computeRubricTotal(sec);
+    });
+  });
+  computeRubricTotal(sec);
+}
+
+function computeRubricTotal(sec){
+  let sum=0;
+  sec.querySelectorAll('input[data-score]').forEach(inp=>{ sum += Number(inp.value)||0; });
+  sec.querySelector('.rb-total').textContent = sum;
+  let g='–';
+  if(sum>=90)g='A'; else if(sum>=80)g='B'; else if(sum>=70)g='C'; else if(sum>=60)g='D'; else if(sum>0)g='F';
+  const ge=sec.querySelector('.rb-grade'); ge.textContent=g;
+  const col = g==='A'?'var(--leaf)':g==='B'?'var(--sky)':g==='C'?'var(--maple)':g==='D'?'#E08A2B':g==='F'?'#D2553A':'var(--ink-faint)';
+  ge.style.color=col;
+}
+
+/* pages are rendered/added via the unified renderAll() / appendPage() below */
+
+/* ---------------- mentoring build ---------------- */
+const STAGES = ["기획·아이디어","맵 제작","오브젝트·리소스","스크립트·코딩","테스트·디버깅","발표 준비"];
+let sessionCount = saved.__sessions || 1;
+
+function sessionHTML(n){
+  const stageChips = STAGES.map((s,si)=>`<span class="chip" data-chip="m${n}_stage_${si}">${s}</span>`).join('');
+  return `
+  <section class="page mentor-page" data-foot="메이플스토리월드 프로젝트 멘토링 기록지  ·  ${n}회차">
+    <div class="mast">
+      <div class="titlewrap">
+        <div class="emblem"><div class="blocks"><i></i><i class="dim"></i><i></i><i></i><i></i><i></i><i></i><i class="dim"></i><i></i></div></div>
+        <h1><small>MAPLESTORY WORLD · MENTORING LOG</small>게임 제작 멘토링 기록지</h1>
+      </div>
+      <div class="org brandlogo">
+        <img src="assets/maplestory-logo.png" alt="메이플스토리">
+      </div>
+    </div>
+
+    <div class="mhead-band">
+      <div class="seq"><small>SESSION</small><span class="num" contenteditable data-k="m${n}_no">${n}</span>회차</div>
+      <div class="mgrid">
+        <div class="f"><span class="k">일자</span><span class="v" contenteditable data-k="m${n}_date" data-ph="2026.  .  ."></span></div>
+        <div class="f"><span class="k">시간 · 소요</span><span class="v" contenteditable data-k="m${n}_time" data-ph="00:00 / 60분"></span></div>
+        <div class="f"><span class="k">방식 · 장소</span><span class="v" contenteditable data-k="m${n}_place" data-ph="대면 / 온라인"></span></div>
+        <div class="f"><span class="k">멘토</span><span class="v" contenteditable data-k="m${n}_mentor" data-ph="멘토명"></span></div>
+        <div class="f"><span class="k">팀 명</span><span class="v" contenteditable data-k="m${n}_team" data-ph="팀명"></span></div>
+        <div class="f"><span class="k">참석 학생</span><span class="v" contenteditable data-k="m${n}_students" data-ph="참석자"></span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="shead"><span class="tag">1</span><h2>진행 내용 요약</h2><span class="hint">오늘 함께 다룬 작업과 논의</span></div>
+      <div class="write xtall" contenteditable data-k="m${n}_summary" data-ph="이번 회차에 진행한 작업, 점검한 기능, 함께 나눈 논의 내용을 정리하세요."></div>
+    </div>
+
+    <div class="block">
+      <div class="shead"><span class="tag">2</span><h2>학생 진척도 · 상태</h2><span class="hint">해당 단계를 클릭 / 진척률 입력</span></div>
+      <div class="progress-box" style="margin-bottom:8px;">
+        <div class="chips" style="flex:1;">${stageChips}</div>
+      </div>
+      <div class="progress-box">
+        <div class="statebar">
+          <span class="state s-good" data-state="m${n}_state" data-sv="good">원활</span>
+          <span class="state s-mid"  data-state="m${n}_state" data-sv="mid">보통</span>
+          <span class="state s-low"  data-state="m${n}_state" data-sv="low">지연</span>
+        </div>
+        <div class="progmeter progmeter">
+          <span class="k">전체 진척률</span>
+          <div class="track"><div class="fill" data-fill="m${n}"></div></div>
+          <input type="number" min="0" max="100" data-prog="m${n}" inputmode="numeric" placeholder="0">
+          <span class="k">%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="shead"><span class="tag">3</span><h2>피드백 · 조언 내용</h2></div>
+      <div class="feedback-note"><span class="d"></span> 칭찬할 점과 개선 제안, 다음 회차까지의 권장 작업을 구체적으로 적어 주세요.</div>
+      <div class="write tall" contenteditable data-k="m${n}_feedback" data-ph="멘토가 전달한 피드백과 조언, 권장 작업을 기록하세요."></div>
+    </div>
+
+    <div class="block">
+      <div class="shead"><span class="tag">4</span><h2>특이사항 · 관찰 메모</h2></div>
+      <div class="write tall" contenteditable data-k="m${n}_note" data-ph="출결, 팀 분위기, 개별 학생 관찰 등 기타 특이사항"></div>
+    </div>
+
+    <div class="signrow">
+      <div class="sg">멘토&nbsp; <span class="ln" contenteditable data-k="m${n}_signname" data-ph="성명"></span></div>
+      <div class="stamp" data-stamp="m${n}_stamp" title="클릭하여 도장 이미지 업로드"><span class="ph">도장<br>첨부</span><input type="file" accept="image/*" hidden><span class="rm" title="삭제">✕</span></div>
+    </div>
+  </section>`;
+}
+
+/* sessions are rendered/added via the unified renderAll() / appendPage() below */
+
+/* ---------------- wiring (editables, chips, states, progress) ---------------- */
+function placeCaretEnd(el){
+  const r=document.createRange(); r.selectNodeContents(el); r.collapse(false);
+  const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+function wireEditables(scope){
+  scope.querySelectorAll('[contenteditable][data-k]').forEach(el=>{
+    const k=el.dataset.k;
+    if(saved[k]!=null && saved[k]!=="") el.innerHTML=saved[k];
+    if(el.classList.contains('write')){
+      // fixed-area input: block anything that would overflow the box (no scrolling)
+      let lastHTML = el.innerHTML;
+      el.addEventListener('input',()=>{
+        if(el.scrollHeight > el.clientHeight + 1){
+          el.innerHTML = lastHTML;
+          placeCaretEnd(el);
+        } else {
+          lastHTML = el.innerHTML;
+          setVal(k, el.innerHTML);
+        }
+      });
+    } else {
+      el.addEventListener('input',()=>setVal(k, el.innerHTML));
+    }
+  });
+}
+function wireDynamic(scope){
+  wireEditables(scope);
+  wireStamps(scope);
+  // chips
+  scope.querySelectorAll('.chip[data-chip]').forEach(ch=>{
+    const k=ch.dataset.chip;
+    if(saved[k]) ch.classList.add('on');
+    ch.addEventListener('click',()=>{ ch.classList.toggle('on'); setVal(k, ch.classList.contains('on')?1:0); });
+  });
+  // states
+  scope.querySelectorAll('.state[data-state]').forEach(st=>{
+    const k=st.dataset.state;
+    if(saved[k]===st.dataset.sv) st.classList.add('on');
+    st.addEventListener('click',()=>{
+      scope.querySelectorAll(`.state[data-state="${k}"]`).forEach(s=>s.classList.remove('on'));
+      st.classList.add('on'); setVal(k, st.dataset.sv);
+    });
+  });
+  // progress
+  scope.querySelectorAll('input[data-prog]').forEach(inp=>{
+    const id=inp.dataset.prog, k=id+'_prog';
+    const fill=scope.querySelector(`[data-fill="${id}"]`);
+    if(saved[k]!=null){ inp.value=saved[k]; if(fill) fill.style.width=Math.max(0,Math.min(100,saved[k]))+'%'; }
+    inp.addEventListener('input',()=>{
+      let v=Math.max(0,Math.min(100,Number(inp.value)||0));
+      if(fill) fill.style.width=v+'%';
+      setVal(k, inp.value);
+    });
+  });
+}
+
+/* ---------------- stamp (signature image) upload ---------------- */
+function wireStamps(scope){
+  scope.querySelectorAll('.stamp[data-stamp]').forEach(st=>{
+    const k=st.dataset.stamp;
+    const input=st.querySelector('input');
+    const rm=st.querySelector('.rm');
+    const ph=st.querySelector('.ph');
+    const apply=(url)=>{
+      let img=st.querySelector('img');
+      if(!img){ img=document.createElement('img'); st.insertBefore(img, ph); }
+      img.src=url; st.classList.add('has');
+    };
+    if(saved[k]) apply(saved[k]);
+    st.addEventListener('click',(e)=>{ if(e.target===rm) return; input.click(); });
+    input.addEventListener('change',()=>{
+      const f=input.files[0]; if(!f) return;
+      const r=new FileReader();
+      r.onload=()=>{ setVal(k, r.result); apply(r.result); };
+      r.readAsDataURL(f);
+    });
+    rm.addEventListener('click',(e)=>{
+      e.stopPropagation();
+      const img=st.querySelector('img'); if(img) img.remove();
+      st.classList.remove('has'); input.value=''; delete saved[k]; persist();
+    });
+  });
+}
+
+/* ---------------- toolbar actions ---------------- */
+function scrollToPage(which){
+  const el = which==='rubric' ? document.getElementById('rubric') : document.querySelector('.mentor-page');
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function clearAll(){
+  if(!confirm('입력한 모든 내용을 지우고 빈 양식으로 되돌릴까요?')) return;
+  localStorage.removeItem(STORE); saved={}; sessionCount=1;
+  location.reload();
+}
+
+/* ---------------- page ordering (always append at the bottom) ---------------- */
+let order = Array.isArray(saved.__order) ? saved.__order.slice() : null;
+if(!order){
+  order=[];
+  for(let n=1;n<=rubricCount;n++) order.push({t:'rb',n});
+  for(let n=1;n<=sessionCount;n++) order.push({t:'mt',n});
+}
+function saveState(){ saved.__order=order; saved.__rubrics=rubricCount; saved.__sessions=sessionCount; persist(); }
+function appendPage(item){
+  const mount=document.getElementById('pageMount');
+  mount.insertAdjacentHTML('beforeend', item.t==='rb' ? rubricHTML(item.n) : sessionHTML(item.n));
+  const sec=mount.lastElementChild;
+  if(item.t==='rb') wireRubricPage(sec); else wireDynamic(sec);
+  return sec;
+}
+function renderAll(){
+  const mount=document.getElementById('pageMount');
+  mount.innerHTML='';
+  order.forEach(appendPage);
+}
+function addRubric(){
+  rubricCount++; const item={t:'rb',n:rubricCount}; order.push(item); saveState();
+  appendPage(item).scrollIntoView({behavior:'smooth',block:'start'});
+}
+function addSession(){
+  sessionCount++; const item={t:'mt',n:sessionCount}; order.push(item); saveState();
+  appendPage(item).scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------------- init ---------------- */
+renderAll();
+</script>
+</body>
+</html>
